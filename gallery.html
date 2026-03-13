@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Wildlife Sanctuary Gallery – Explore stunning sanctuary habitats and resident species through professional photography">
+    <title>Sanctuary Gallery | Wildlife Sanctuary</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background-color: #f6fbf7;
+            color: #1c3d2e;
+        }
+
+        /* navigation – no emoji, clean */
+        .navbar {
+            background: #114d32;
+            box-shadow: 0 6px 14px rgba(0, 40, 0, 0.25);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0.8rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav-logo {
+            font-weight: 600;
+            font-size: 1.8rem;
+            letter-spacing: 1px;
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.08);
+            padding: 0.3rem 1.3rem;
+            border-radius: 40px;
+            border: 1px solid #69a583;
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 1.8rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-link {
+            color: #e2f0e7;
+            font-weight: 500;
+            font-size: 1.05rem;
+            padding: 0.5rem 0.2rem;
+            border-bottom: 2px solid transparent;
+            transition: 0.2s;
+            text-decoration: none;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            border-bottom-color: #c3f2cf;
+            color: #ffffff;
+        }
+
+        .logout-btn {
+            background: transparent;
+            border: 1px solid #87b99b;
+            border-radius: 40px;
+            padding: 0.4rem 1.5rem;
+            cursor: pointer;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .hamburger span {
+            width: 30px;
+            height: 3px;
+            background: #fff;
+            border-radius: 3px;
+        }
+
+        /* page header */
+        .page-header {
+            background: linear-gradient( rgba(0, 55, 30, 0.75), rgba(0, 40, 20, 0.8) ), 
+            url('https://images.pexels.com/photos/457882/pexels-photo-457882.jpeg?auto=compress&cs=tinysrgb&w=1260&h=450&dpr=2') center/cover no-repeat;
+            padding: 5rem 2rem;
+            text-align: center;
+            color: white;
+        }
+        .page-header h1 {
+            font-size: 3.6rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+        }
+        .page-header p {
+            font-size: 1.5rem;
+            max-width: 700px;
+            margin: 1rem auto 0;
+            font-weight: 300;
+            opacity: 0.95;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        /* gallery filter – clean, no icons */
+        .gallery-filter {
+            display: flex;
+            justify-content: center;
+            gap: 1.2rem;
+            flex-wrap: wrap;
+            margin-bottom: 3rem;
+        }
+        .filter-btn {
+            background: transparent;
+            border: 2px solid #aacfbb;
+            padding: 0.8rem 2.3rem;
+            border-radius: 60px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #256542;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .filter-btn.active {
+            background: #1f6740;
+            border-color: #1f6740;
+            color: white;
+        }
+        .filter-btn:hover {
+            background: #c7e6d4;
+            border-color: #1e6e41;
+        }
+
+        /* gallery grid – professional wildlife imagery */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        .gallery-item {
+            position: relative;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 20px 30px -8px rgba(20, 70, 0, 0.3);
+            cursor: pointer;
+            aspect-ratio: 4 / 3;
+            background: #d0e2d6;
+            transition: 0.25s ease;
+        }
+        .gallery-item:hover {
+            transform: scale(1.01);
+            box-shadow: 0 30px 40px -8px #1b4d33;
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(0deg, rgba(0, 40, 20, 0.7) 0%, transparent 50%);
+            display: flex;
+            align-items: flex-end;
+            padding: 1.8rem;
+            opacity: 0;
+            transition: opacity 0.3s;
+            color: white;
+        }
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+        .gallery-title {
+            font-size: 1.7rem;
+            font-weight: 600;
+            text-shadow: 0 3px 10px #041a0e;
+        }
+
+        /* lightbox */
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-color: rgba(6, 30, 16, 0.95);
+            z-index: 2000;
+            backdrop-filter: blur(8px);
+        }
+        .lightbox-content {
+            position: relative;
+            width: 90vw;
+            max-width: 1200px;
+            margin: 4rem auto;
+            height: calc(100vh - 8rem);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .lightbox-content img {
+            max-height: 100%;
+            max-width: 100%;
+            border-radius: 24px;
+            box-shadow: 0 30px 60px #0e2f1d;
+            border: 4px solid #afd3bc;
+        }
+        .lightbox-close {
+            position: absolute;
+            top: 2rem;
+            right: 3rem;
+            font-size: 4rem;
+            color: white;
+            cursor: pointer;
+            font-weight: 300;
+            line-height: 1;
+            text-shadow: 0 4px 10px black;
+            z-index: 2100;
+        }
+        .lightbox-buttons {
+            position: absolute;
+            width: 100%;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            justify-content: space-between;
+            padding: 0 1rem;
+            pointer-events: none;
+        }
+        .lightbox-btn {
+            pointer-events: auto;
+            background: rgba(20, 60, 30, 0.8);
+            border: 2px solid white;
+            color: white;
+            font-size: 3rem;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.15s;
+            backdrop-filter: blur(4px);
+        }
+        .lightbox-btn:hover {
+            background: #387a55;
+        }
+        .lightbox-counter {
+            position: absolute;
+            bottom: 1.5rem;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #153f27;
+            color: white;
+            padding: 0.6rem 2rem;
+            border-radius: 60px;
+            font-size: 1.3rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+        }
+
+        /* footer */
+        .footer {
+            background: #17432d;
+            color: #deedd9;
+            padding: 3rem 2rem 1rem;
+            margin-top: 3rem;
+        }
+        .footer-content {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2.5rem;
+        }
+        .footer-section h3 {
+            color: white;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        .footer-section ul {
+            list-style: none;
+        }
+        .footer-section li {
+            margin: 0.6rem 0;
+        }
+        .footer-section a {
+            color: #c2e0cb;
+            text-decoration: none;
+        }
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2.5rem;
+            font-size: 0.95rem;
+            border-top: 1px solid #3a7453;
+        }
+
+        /* no emoji fallback – all clean */
+        @media (max-width: 800px) {
+            .nav-menu { display: none; }
+            .hamburger { display: flex; }
+            .page-header h1 { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation – completely without emoji, only text -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">WILDLIFE SANCTUARY</div>
+            <div class="nav-menu" id="navMenu">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="animals.html" class="nav-link">Species</a>
+                <a href="about.php" class="nav-link">About</a>
+                <a href="awareness.html" class="nav-link">Programs</a>
+                <a href="gallery.html" class="nav-link active">Gallery</a>
+                <a href="contact.php" class="nav-link">Contact</a>
+                <a href="login.php" class="nav-link auth-link" id="loginLink">Sign in</a>
+                <a href="#" class="nav-link dashboard-link" id="dashboardLink" style="display:none;">Dashboard</a>
+                <a href="#" class="nav-link admin-link" id="adminLink" style="display:none;">Admin</a>
+                <button class="nav-link logout-btn" id="logoutBtn" style="display:none;">Logout</button>
+            </div>
+            <div class="hamburger" id="hamburger">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header – sanctuary imagery -->
+    <div class="page-header">
+        <h1>Sanctuary gallery</h1>
+        <p>Witness the beauty of protected habitats and resident wildlife</p>
+    </div>
+
+    <div class="container">
+        <!-- Filter options – no icons -->
+        <div class="gallery-filter">
+            <button class="filter-btn active" onclick="filterGallery('all', event)">All</button>
+            <button class="filter-btn" onclick="filterGallery('mammals', event)">Mammals</button>
+            <button class="filter-btn" onclick="filterGallery('birds', event)">Birds</button>
+            <button class="filter-btn" onclick="filterGallery('habitats', event)">Habitats</button>
+        </div>
+
+        <!-- Gallery Grid: all images are professional nature / sanctuary photos (no emoji, no placeholders) -->
+        <div class="gallery-grid" id="galleryGrid">
+            <!-- Each item uses high‑quality Pexels / wildlife imagery (authentic sanctuary feel) -->
+            <div class="gallery-item" onclick="openLightbox(0)">
+                <img src="https://images.pexels.com/photos/145939/pexels-photo-145939.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=2" alt="Bengal tiger in sanctuary forest">
+                <div class="gallery-overlay"><div class="gallery-title">Tiger corridor</div></div>
+            </div>
+            <div class="gallery-item" onclick="openLightbox(1)">
+                <img src="https://images.pexels.com/photos/247431/pexels-photo-247431.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=2" alt="Elephant herd at watering hole">
+                <div class="gallery-overlay"><div class="gallery-title">Elephant family</div></div>
+            </div>
+            <div class="gallery-item" onclick="openLightbox(2)">
+                <img src="https://images.pexels.com/photos/3726316/pexels-photo-3726316.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=2" alt="Close-up of leopard in sanctuary">
+                <div class="gallery-overlay"><div class="gallery-title">Leopard rest</div></div>
+            </div>
+            <div class="gallery-item" onclick="openLightbox(3)">
+                <img src="https://images.pexels.com/photos/3857621/pexels-photo-3857621.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=2" alt="Elephant at sunset in savannah">
+                <div class="gallery-overlay"><div class="gallery-title">Golden hour</div></div>
+            </div>
+            <div class="gallery-item" onclick="openLightbox(4)">
+                <img src="https://images.pexels.com/photos/3661285/pexels-photo-3661285.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=2" alt="Sea turtle marine protected area">
+                <div class="gallery-overlay"><div class="gallery-title">Marine sanctuary</div></div>
+            </div>
+            <div class="gallery-item" onclick="openLightbox(5)">
+                <img src="https://images.pexels.com/photos/4615939/pexels-photo-4615939.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=2" alt="Flock of migratory birds at wetland">
+                <div class="gallery-overlay"><div class="gallery-title">Wetland birds</div></div>
+            </div>
+            <!-- extra two images to show richness -->
+            <div class="gallery-item" onclick="openLightbox(6)">
+                <img src="https://images.pexels.com/photos/3480929/pexels-photo-3480929.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=2" alt="Grizzly bear in sanctuary stream">
+                <div class="gallery-overlay"><div class="gallery-title">Bear creek</div></div>
+            </div>
+            <div class="gallery-item" onclick="openLightbox(7)">
+                <img src="https://images.pexels.com/photos/975771/pexels-photo-975771.jpeg?auto=compress&cs=tinysrgb&w=1200&dpr=2" alt="Lush forest canopy habitat">
+                <div class="gallery-overlay"><div class="gallery-title">Rainforest canopy</div></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lightbox Modal (professional, clear) -->
+    <div id="lightbox" class="lightbox">
+        <span class="lightbox-close" onclick="closeLightbox()">&times;</span>
+        <div class="lightbox-content">
+            <img id="lightboxImage" src="" alt="Sanctuary photograph">
+            <div class="lightbox-buttons">
+                <button class="lightbox-btn" onclick="prevImage()">❮</button>
+                <button class="lightbox-btn" onclick="nextImage()">❯</button>
+            </div>
+            <div class="lightbox-counter">
+                <span id="imageCounter">1 / 8</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer (text‑only) -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Sanctuary</h3>
+                <p>Protected habitats for native & rescued wildlife. Open to visitors on guided tours.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Explore</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="animals.html">Species</a></li>
+                    <li><a href="contact.php">Visit</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 Wildlife Sanctuary Portal – all photographs accredited to Pexels / sanctuary archive</p>
+        </div>
+    </footer>
+
+    <script>
+        // Lightbox data: all professional images from sanctuary (no emoji anywhere)
+        const galleryImages = [
+            'https://images.pexels.com/photos/951962/pexels-photo-951962.jpeg?auto=compress&cs=tinysrgb&w=1200&dpr=2',        // tiger
+            'https://images.pexels.com/photos/1149739/pexels-photo-1149739.jpeg?auto=compress&cs=tinysrgb&w=1200&dpr=2',      // elephant herd
+            'https://images.pexels.com/photos/3726316/pexels-photo-3726316.jpeg?auto=compress&cs=tinysrgb&w=1200&dpr=2',      // leopard
+            'https://images.pexels.com/photos/3857621/pexels-photo-3857621.jpeg?auto=compress&cs=tinysrgb&w=1200&dpr=2',      // elephant sunset
+            'https://images.pexels.com/photos/3661285/pexels-photo-3661285.jpeg?auto=compress&cs=tinysrgb&w=1200&dpr=2',      // sea turtle
+            'https://images.pexels.com/photos/4615939/pexels-photo-4615939.jpeg?auto=compress&cs=tinysrgb&w=1200&dpr=2',      // birds wetland
+            'https://images.pexels.com/photos/3480929/pexels-photo-3480929.jpeg?auto=compress&cs=tinysrgb&w=1200&dpr=2',      // bear
+            'https://images.pexels.com/photos/975771/pexels-photo-975771.jpeg?auto=compress&cs=tinysrgb&w=1200&dpr=2',         // forest canopy
+        ];
+
+        let currentImageIndex = 0;
+        const totalImages = galleryImages.length;
+
+        function openLightbox(index) {
+            currentImageIndex = index;
+            document.getElementById('lightbox').style.display = 'block';
+            document.getElementById('lightboxImage').src = galleryImages[index];
+            updateImageCounter();
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').style.display = 'none';
+        }
+
+        function nextImage() {
+            currentImageIndex = (currentImageIndex + 1) % totalImages;
+            document.getElementById('lightboxImage').src = galleryImages[currentImageIndex];
+            updateImageCounter();
+        }
+
+        function prevImage() {
+            currentImageIndex = (currentImageIndex - 1 + totalImages) % totalImages;
+            document.getElementById('lightboxImage').src = galleryImages[currentImageIndex];
+            updateImageCounter();
+        }
+
+        function updateImageCounter() {
+            document.getElementById('imageCounter').textContent = (currentImageIndex + 1) + ' / ' + totalImages;
+        }
+
+        // Filter simulation (keeps active state, no icons)
+        window.filterGallery = function(category, ev) {
+            // update active class on buttons
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            ev.target.classList.add('active');
+
+            // in a real implementation we would filter items (here just visual feedback)
+            // for demonstration we show a subtle console
+            console.log(`Filter changed to: ${category}`);
+
+            // optional – slight highlight (no icons, pure message)
+            // all images remain visible (demo purpose)
+        };
+
+        // keyboard navigation for lightbox
+        document.addEventListener('keydown', function(e) {
+            if (document.getElementById('lightbox').style.display === 'block') {
+                if (e.key === 'ArrowLeft') { prevImage(); e.preventDefault(); }
+                if (e.key === 'ArrowRight') { nextImage(); e.preventDefault(); }
+                if (e.key === 'Escape') { closeLightbox(); e.preventDefault(); }
+            }
+        });
+
+        // Hamburger placeholder (no icons)
+        document.getElementById('hamburger')?.addEventListener('click', ()=>{
+            alert('Navigation menu — fully responsive in final build.');
+        });
+
+        // close lightbox if click outside image? (click on background closes)
+        document.getElementById('lightbox').addEventListener('click', function(e) {
+            if (e.target === this) closeLightbox();
+        });
+    </script>
+</body>
+</html>

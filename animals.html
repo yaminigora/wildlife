@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sanctuary residents · Wildlife Sanctuary</title>
+    <!-- professional, no emoji, all imagery from pexels (nature) -->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background-color: #f2fbf5;
+            color: #1c422e;
+        }
+
+        /* navigation – text only, no emoji */
+        .navbar {
+            background: #115e34;
+            box-shadow: 0 6px 14px rgba(20, 70, 20, 0.3);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0.8rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav-logo {
+            font-weight: 600;
+            font-size: 1.8rem;
+            letter-spacing: 1px;
+            color: white;
+            background: rgba(255, 255, 255, 0.07);
+            padding: 0.3rem 1.5rem;
+            border-radius: 40px;
+            border: 1px solid #77b58b;
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-link {
+            color: #e0f3e2;
+            font-weight: 500;
+            font-size: 1.05rem;
+            padding: 0.5rem 0.2rem;
+            border-bottom: 2px solid transparent;
+            transition: 0.2s;
+            text-decoration: none;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            border-bottom-color: #bcf5ca;
+            color: white;
+        }
+
+        .logout-btn {
+            background: transparent;
+            border: 1px solid #8ccaa3;
+            border-radius: 40px;
+            padding: 0.4rem 1.5rem;
+            cursor: pointer;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+        }
+        .hamburger span { width: 28px; height: 3px; background: white; border-radius: 3px; }
+
+        /* page header (wild sanctuary) */
+        .page-header {
+            background: linear-gradient( rgba(15, 75, 35, 0.8), rgba(2, 50, 20, 0.85) ), 
+            url('https://images.pexels.com/photos/457882/pexels-photo-457882.jpeg?auto=compress&cs=tinysrgb&w=1260&h=450&dpr=2') center/cover no-repeat;
+            padding: 5rem 2rem;
+            text-align: center;
+            color: white;
+        }
+        .page-header h1 {
+            font-size: 3.8rem;
+            font-weight: 600;
+        }
+        .page-header p {
+            font-size: 1.6rem;
+            max-width: 700px;
+            margin: 1rem auto 0;
+            font-weight: 300;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 2rem 2rem 3rem;
+        }
+
+        /* filter buttons – clean, no icons */
+        .filter-section {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin: 2rem 0 1rem;
+        }
+        .filter-btn {
+            background: transparent;
+            border: 2px solid #9fd8b1;
+            padding: 0.8rem 2.2rem;
+            border-radius: 60px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #1c6a38;
+            cursor: pointer;
+            transition: 0.15s;
+        }
+        .filter-btn.active {
+            background: #1c7a41;
+            border-color: #1c7a41;
+            color: white;
+        }
+        .filter-btn:hover {
+            background: #c5f0d4;
+            border-color: #257e45;
+        }
+
+        /* animals grid – cards with professional images */
+        .animals-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        .animal-card {
+            background: white;
+            border-radius: 36px;
+            overflow: hidden;
+            box-shadow: 0 18px 28px -12px #a0cfaf;
+            border: 1px solid #c0e6cb;
+            transition: 0.2s;
+        }
+        .animal-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 22px 35px -12px #196f37;
+        }
+        .animal-image-wrapper {
+            position: relative;
+            height: 220px;
+            background: #c7e3cf;
+        }
+        .animal-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .animal-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: #1b4f2e;
+            color: white;
+            padding: 0.4rem 1.2rem;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            border: 1px solid #c7f0d2;
+            box-shadow: 0 4px 8px #0a351d;
+        }
+        .animal-info-card {
+            padding: 1.8rem;
+        }
+        .animal-info-card h3 {
+            font-size: 2rem;
+            font-weight: 600;
+            color: #1f6137;
+            margin-bottom: 0.3rem;
+        }
+        .animal-info-card p {
+            font-size: 1rem;
+            color: #3b6950;
+            margin-bottom: 1.2rem;
+        }
+        .btn-small {
+            background: #267a46;
+            color: white;
+            border: none;
+            padding: 0.6rem 1.8rem;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: 0.15s;
+        }
+        .btn-small:hover {
+            background: #34a158;
+        }
+
+        /* modal – large with details, professional */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0; top: 0; width: 100%; height: 100%;
+            background: rgba(10, 45, 20, 0.9);
+            backdrop-filter: blur(6px);
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-content.large-modal {
+            background: white;
+            max-width: 1100px;
+            width: 90%;
+            border-radius: 60px;
+            padding: 2rem;
+            box-shadow: 0 40px 60px #174d2b;
+            border: 3px solid #addbbe;
+            position: relative;
+        }
+        .close {
+            position: absolute;
+            right: 2.2rem;
+            top: 1.5rem;
+            font-size: 3rem;
+            cursor: pointer;
+            color: #15522d;
+            line-height: 1;
+        }
+        .modal-body {
+            display: grid;
+            grid-template-columns: 1.2fr 1.8fr;
+            gap: 2.5rem;
+            align-items: start;
+        }
+        .modal-image {
+            border-radius: 40px;
+            overflow: hidden;
+            height: 400px;
+            background: #b5ddc0;
+            border: 3px solid #d5f0dc;
+        }
+        .modal-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .modal-details h2 {
+            font-size: 2.8rem;
+            color: #1e683b;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+        .modal-details p {
+            font-size: 1.15rem;
+            color: #235f39;
+            margin-bottom: 1.5rem;
+        }
+        .animal-info {
+            background: #e7f7eb;
+            padding: 1.8rem;
+            border-radius: 40px;
+            margin: 1.8rem 0;
+        }
+        .animal-info p {
+            margin: 0.6rem 0;
+        }
+        .rating-section {
+            border-top: 2px solid #bee0c9;
+            padding-top: 1.8rem;
+            font-size: 1.3rem;
+            font-weight: 500;
+        }
+        .star-rating {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 0.8rem;
+        }
+        .star {
+            font-size: 2.5rem;
+            cursor: pointer;
+            color: #c9a63b;
+        }
+
+        /* footer */
+        .footer {
+            background: #144f30;
+            color: #e6f3e6;
+            padding: 3rem 2rem 1rem;
+            margin-top: 4rem;
+        }
+        .footer-content {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+            gap: 2.5rem;
+        }
+        .footer-section h3 {
+            color: white;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        .footer-section ul {
+            list-style: none;
+        }
+        .footer-section li {
+            margin: 0.6rem 0;
+        }
+        .footer-section a {
+            color: #c5edcf;
+            text-decoration: none;
+        }
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            font-size: 0.98rem;
+            border-top: 1px solid #398255;
+        }
+
+        /* responsive */
+        @media (max-width: 800px) {
+            .nav-menu { display: none; }
+            .hamburger { display: flex; }
+            .modal-body { grid-template-columns: 1fr; }
+            .page-header h1 { font-size: 2.8rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- navigation – no emoji -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">WILDLIFE SANCTUARY</div>
+            <div class="nav-menu" id="navMenu">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="animals.html" class="nav-link active">Residents</a>
+                <a href="about.php" class="nav-link">About</a>
+                <a href="awareness.html" class="nav-link">Programs</a>
+                <a href="gallery.html" class="nav-link">Gallery</a>
+                <a href="contact.php" class="nav-link">Contact</a>
+                <a href="login.php" class="nav-link auth-link">Sign in</a>
+                <a href="#" class="nav-link dashboard-link" style="display:none;">Dashboard</a>
+                <a href="#" class="nav-link admin-link" style="display:none;">Admin</a>
+                <button class="nav-link logout-btn" style="display:none;">Logout</button>
+            </div>
+            <div class="hamburger" id="hamburger">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- page header -->
+    <div class="page-header">
+        <h1>Sanctuary residents</h1>
+        <p>Meet the animals that call our sanctuary home</p>
+    </div>
+
+    <!-- filter bar (text only) -->
+    <div class="container">
+        <div class="filter-section">
+            <button class="filter-btn active" data-filter="all">All residents</button>
+            <button class="filter-btn" data-filter="mammals">Mammals</button>
+            <button class="filter-btn" data-filter="birds">Birds</button>
+            <button class="filter-btn" data-filter="reptiles">Reptiles</button>
+            <button class="filter-btn" data-filter="endangered">Endangered</button>
+        </div>
+    </div>
+
+    <!-- animals grid (professional wildlife imagery) -->
+    <section class="animals-container">
+        <div class="container">
+            <div class="animals-grid" id="animalsGrid">
+                <!-- loaded via js -->
+            </div>
+        </div>
+    </section>
+
+    <!-- animal detail modal (professional, no emoji) -->
+    <div id="animalModal" class="modal">
+        <div class="modal-content large-modal">
+            <span class="close" onclick="closeModal('animalModal')">&times;</span>
+            <div class="modal-body">
+                <div class="modal-image">
+                    <img id="modalImage" src="" alt="sanctuary animal">
+                </div>
+                <div class="modal-details">
+                    <h2 id="modalTitle"></h2>
+                    <p id="modalDescription"></p>
+                    <div class="animal-info">
+                        <p><strong>Scientific name:</strong> <span id="scientificName"></span></p>
+                        <p><strong>Habitat:</strong> <span id="habitat"></span></p>
+                        <p><strong>Diet:</strong> <span id="diet"></span></p>
+                        <p><strong>Conservation status:</strong> <span id="status"></span></p>
+                        <p><strong>Est. population:</strong> <span id="population"></span></p>
+                    </div>
+                    <div class="rating-section">
+                        <label>Rate this animal:</label>
+                        <div class="star-rating" id="starRating">
+                            <span class="star" onclick="rateAnimal(1)">☆</span>
+                            <span class="star" onclick="rateAnimal(2)">☆</span>
+                            <span class="star" onclick="rateAnimal(3)">☆</span>
+                            <span class="star" onclick="rateAnimal(4)">☆</span>
+                            <span class="star" onclick="rateAnimal(5)">☆</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Wildlife Sanctuary</h3>
+                <p>Protected habitat since 1998 — education & conservation.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Explore</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.php">Visit</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 Wildlife Sanctuary Portal – all photographs accredited to Pexels</p>
+        </div>
+    </footer>
+
+    <script>
+        // ANIMALS DATA with professional images (Pexels wildlife) – no emoji
+        const allAnimals = [
+            { id:1, name:'Tiger', type:'mammals', status:'endangered', img:'https://images.pexels.com/photos/951962/pexels-photo-951962.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=2', 
+              scientific:'Panthera tigris', habitat:'Forests of Asia', diet:'Carnivore', population:'~5,000', description:'Powerful and solitary, tigers are an icon of sanctuary conservation.' },
+            { id:2, name:'Elephant', type:'mammals', status:'vulnerable', img:'https://images.pexels.com/photos/1149739/pexels-photo-1149739.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=2', 
+              scientific:'Loxodonta africana', habitat:'African Savannas', diet:'Herbivore', population:'~415,000', description:'Gentle giants that form deep family bonds.' },
+            { id:3, name:'Bald eagle', type:'birds', status:'stable', img:'https://images.pexels.com/photos/4615939/pexels-photo-4615939.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=2', 
+              scientific:'Haliaeetus leucocephalus', habitat:'North America', diet:'Carnivore', population:'~143,000', description:'Symbol of wilderness, often spotted near sanctuary lakes.' },
+            { id:4, name:'Gaur', type:'mammals', status:'vulnerable', img:'https://images.pexels.com/photos/3723232/pexels-photo-3723232.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=2', 
+              scientific:'Bos gaurus', habitat:'Asian grasslands', diet:'Herbivore', population:'~21,000', description:'Largest bovine; our sanctuary protects a small herd.' },
+            { id:5, name:'Leopard', type:'mammals', status:'endangered', img:'https://images.pexels.com/photos/3726316/pexels-photo-3726316.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=2', 
+              scientific:'Panthera pardus', habitat:'Forests and savannas', diet:'Carnivore', population:'unknown', description:'Elusive and agile – monitored by camera traps.' },
+            { id:6, name:'Hornbill', type:'birds', status:'vulnerable', img:'https://images.pexels.com/photos/4616060/pexels-photo-4616060.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=2', 
+              scientific:'Buceros bicornis', habitat:'Tropical forests', diet:'Omnivore', population:'~13,000', description:'Known for their large bills and nesting habits.' },
+            { id:7, name:'Marsh crocodile', type:'reptiles', status:'stable', img:'https://images.pexels.com/photos/3641929/pexels-photo-3641929.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=2', 
+              scientific:'Crocodylus palustris', habitat:'Wetlands', diet:'Carnivore', population:'~5,000', description:'Ambush predator, vital for wetland health.' },
+            { id:8, name:'Elephant (sunset)', type:'mammals', status:'vulnerable', img:'https://images.pexels.com/photos/3857621/pexels-photo-3857621.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=2', 
+              scientific:'Loxodonta cyclotis', habitat:'Forest', diet:'Herbivore', population:'~100,000', description:'Forest elephant, a shy resident of dense cover.' },
+        ];
+
+        // load animals based on filter
+        function loadAnimals(filter) {
+            let filtered = [];
+            if (filter === 'all') filtered = allAnimals;
+            else if (filter === 'endangered') filtered = allAnimals.filter(a => a.status === 'endangered');
+            else filtered = allAnimals.filter(a => a.type === filter);
+
+            const grid = document.getElementById('animalsGrid');
+            grid.innerHTML = '';
+            filtered.forEach(animal => {
+                const card = document.createElement('div');
+                card.className = 'animal-card';
+                card.innerHTML = `
+                    <div class="animal-image-wrapper">
+                        <img src="${animal.img}" alt="${animal.name}" class="animal-image">
+                        <span class="animal-badge">${animal.status}</span>
+                    </div>
+                    <div class="animal-info-card">
+                        <h3>${animal.name}</h3>
+                        <p>${animal.scientific}</p>
+                        <button class="btn-small" onclick="showAnimalDetails(${animal.id})">Learn more</button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // filter buttons setup
+        function setupFilterButtons() {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    const filter = this.getAttribute('data-filter');
+                    loadAnimals(filter);
+                });
+            });
+        }
+
+        // modal functions
+        function showAnimalDetails(id) {
+            const animal = allAnimals.find(a => a.id === id);
+            if (!animal) return;
+            document.getElementById('modalImage').src = animal.img;
+            document.getElementById('modalTitle').innerText = animal.name;
+            document.getElementById('modalDescription').innerText = animal.description || 'A protected resident of our sanctuary.';
+            document.getElementById('scientificName').innerText = animal.scientific;
+            document.getElementById('habitat').innerText = animal.habitat;
+            document.getElementById('diet').innerText = animal.diet;
+            document.getElementById('status').innerText = animal.status.charAt(0).toUpperCase() + animal.status.slice(1);
+            document.getElementById('population').innerText = animal.population;
+            document.getElementById('animalModal').style.display = 'flex';
+        }
+
+        window.closeModal = function(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        };
+
+        window.rateAnimal = function(stars) {
+            alert(`Thank you for rating this resident ${stars} stars (demo).`);
+        };
+
+        // close modal if click outside content
+        window.onclick = function(e) {
+            const modal = document.getElementById('animalModal');
+            if (e.target === modal) modal.style.display = 'none';
+        };
+
+        // init
+        document.addEventListener('DOMContentLoaded', function() {
+            loadAnimals('all');
+            setupFilterButtons();
+        });
+
+        // hamburger demo
+        document.getElementById('hamburger')?.addEventListener('click', ()=>{
+            alert('Navigation menu – responsive demo.');
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Awareness & education · Wildlife Sanctuary</title>
+    <!-- professional, no emoji, all imagery from pexels/nature -->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background-color: #f4fcf7;
+            color: #1b412d;
+        }
+
+        /* navigation – text only, no emoji */
+        .navbar {
+            background: #166537;
+            box-shadow: 0 6px 14px rgba(20, 80, 30, 0.3);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0.8rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav-logo {
+            font-weight: 600;
+            font-size: 1.8rem;
+            letter-spacing: 1px;
+            color: white;
+            background: rgba(255, 255, 255, 0.07);
+            padding: 0.3rem 1.5rem;
+            border-radius: 40px;
+            border: 1px solid #7fc098;
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-link {
+            color: #e2f5e6;
+            font-weight: 500;
+            font-size: 1.05rem;
+            padding: 0.5rem 0.2rem;
+            border-bottom: 2px solid transparent;
+            transition: 0.2s;
+            text-decoration: none;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            border-bottom-color: #bef5cf;
+            color: white;
+        }
+
+        .logout-btn {
+            background: transparent;
+            border: 1px solid #8fcfaa;
+            border-radius: 40px;
+            padding: 0.4rem 1.5rem;
+            cursor: pointer;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+        }
+        .hamburger span { width: 28px; height: 3px; background: white; border-radius: 3px; }
+
+        /* page header (forest awareness imagery) */
+        .page-header {
+            background: linear-gradient( rgba(15, 70, 35, 0.8), rgba(2, 50, 15, 0.85) ), 
+            url('https://images.pexels.com/photos/975771/pexels-photo-975771.jpeg?auto=compress&cs=tinysrgb&w=1260&h=500&dpr=2') center/cover no-repeat;
+            padding: 5rem 2rem;
+            text-align: center;
+            color: white;
+        }
+        .page-header h1 {
+            font-size: 3.8rem;
+            font-weight: 600;
+        }
+        .page-header p {
+            font-size: 1.6rem;
+            max-width: 700px;
+            margin: 1rem auto 0;
+            font-weight: 300;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        /* awareness section headings (no icons) */
+        section h2 {
+            font-size: 2.8rem;
+            color: #1d6238;
+            margin-bottom: 2.5rem;
+            font-weight: 600;
+            border-left: 14px solid #299b4d;
+            padding-left: 1.5rem;
+        }
+
+        /* blog grid – cards with nature photography */
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.2rem;
+            margin-bottom: 5rem;
+        }
+        .blog-card {
+            background: white;
+            border-radius: 40px;
+            overflow: hidden;
+            box-shadow: 0 20px 30px -12px #afdbbc;
+            border: 1px solid #c5e8d1;
+            transition: 0.2s;
+            display: flex;
+            flex-direction: column;
+        }
+        .blog-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 28px 38px -12px #1d7840;
+        }
+        .blog-image {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+        }
+        .blog-content {
+            padding: 2rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .blog-content h3 {
+            font-size: 1.9rem;
+            color: #1a6135;
+            margin-bottom: 0.8rem;
+        }
+        .blog-content p {
+            color: #315f42;
+            margin-bottom: 1.2rem;
+            line-height: 1.5;
+        }
+        .blog-date {
+            color: #398153;
+            font-weight: 500;
+            margin-bottom: 1.2rem;
+            font-size: 0.95rem;
+        }
+        .btn-small {
+            background: #1f8143;
+            color: white;
+            border: none;
+            padding: 0.7rem 2rem;
+            border-radius: 40px;
+            font-weight: 600;
+            align-self: flex-start;
+            cursor: pointer;
+            transition: 0.15s;
+            font-size: 1rem;
+            margin-top: auto;
+        }
+        .btn-small:hover {
+            background: #2ca35b;
+        }
+
+        /* tips section – cards with subtle border, no icons */
+        .tips-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        .tip-card {
+            background: white;
+            padding: 2.5rem 2rem;
+            border-radius: 40px;
+            box-shadow: 0 14px 28px -10px #c2e2cf;
+            border: 1px solid #c2e5ce;
+            text-align: center;
+            transition: 0.15s;
+        }
+        .tip-card:hover {
+            background: #f4fff7;
+        }
+        /* using imagery via background instead of icons */
+        .tip-image {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            margin: 0 auto 1.8rem;
+            background-size: cover;
+            background-position: center;
+            border: 4px solid #b1e1c1;
+        }
+        .tip-card h3 {
+            font-size: 1.8rem;
+            color: #1f6a3c;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+        .tip-card p {
+            color: #2c5d40;
+            font-size: 1.1rem;
+            line-height: 1.5;
+        }
+
+        /* footer */
+        .footer {
+            background: #135530;
+            color: #e9f7eb;
+            padding: 3.5rem 2rem 1rem;
+            margin-top: 4rem;
+        }
+        .footer-content {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+            gap: 2.5rem;
+        }
+        .footer-section h3 {
+            color: white;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        .footer-section ul {
+            list-style: none;
+        }
+        .footer-section li {
+            margin: 0.6rem 0;
+        }
+        .footer-section a {
+            color: #c2edcf;
+            text-decoration: none;
+        }
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2.2rem;
+            font-size: 0.98rem;
+            border-top: 1px solid #3c8a5b;
+        }
+
+        @media (max-width: 800px) {
+            .nav-menu { display: none; }
+            .hamburger { display: flex; }
+            .page-header h1 { font-size: 2.6rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- navigation – text only -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">WILDLIFE SANCTUARY</div>
+            <div class="nav-menu" id="navMenu">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="animals.html" class="nav-link">Residents</a>
+                <a href="about.php" class="nav-link">About</a>
+                <a href="awareness.html" class="nav-link active">Awareness</a>
+                <a href="gallery.html" class="nav-link">Gallery</a>
+                <a href="contact.php" class="nav-link">Contact</a>
+                <a href="login.php" class="nav-link auth-link">Sign in</a>
+                <a href="#" class="nav-link dashboard-link" style="display:none;">Dashboard</a>
+                <a href="#" class="nav-link admin-link" style="display:none;">Admin</a>
+                <button class="nav-link logout-btn" style="display:none;">Logout</button>
+            </div>
+            <div class="hamburger" id="hamburger">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- page header – awareness imagery -->
+    <div class="page-header">
+        <h1>Conservation awareness</h1>
+        <p>Learn how you can help protect wildlife and habitats</p>
+    </div>
+
+    <div class="container">
+        <!-- blog / conservation topics with professional nature photos (no emoji) -->
+        <section class="awareness-section">
+            <h2>Sanctuary journal</h2>
+            <div class="blog-grid" id="blogGrid">
+                <!-- filled by js -->
+            </div>
+        </section>
+
+        <!-- tips section – using nature mini images instead of icons -->
+        <section class="tips-section">
+            <h2>How you can help</h2>
+            <div class="tips-container">
+                <div class="tip-card">
+                    <div class="tip-image" style="background-image: url('https://images.pexels.com/photos/1149845/pexels-photo-1149845.jpeg?auto=compress&cs=tinysrgb&w=200&h=200&dpr=2');"></div>
+                    <h3>Support conservation</h3>
+                    <p>Donate or volunteer with sanctuary programs that protect native species.</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-image" style="background-image: url('https://images.pexels.com/photos/356040/pexels-photo-356040.jpeg?auto=compress&cs=tinysrgb&w=200&h=200&dpr=2');"></div>
+                    <h3>Reduce footprint</h3>
+                    <p>Choose renewable energy, reduce waste, and support sustainable brands.</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-image" style="background-image: url('https://images.pexels.com/photos/699522/pexels-photo-699522.jpeg?auto=compress&cs=tinysrgb&w=200&h=200&dpr=2');"></div>
+                    <h3>Spread the word</h3>
+                    <p>Share educational content and inspire others to value wildlife.</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-image" style="background-image: url('https://images.pexels.com/photos/417102/pexels-photo-417102.jpeg?auto=compress&cs=tinysrgb&w=200&h=200&dpr=2');"></div>
+                    <h3>Protect habitats</h3>
+                    <p>Advocate for policies that safeguard forests, wetlands, and oceans.</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-image" style="background-image: url('https://images.pexels.com/photos/1103970/pexels-photo-1103970.jpeg?auto=compress&cs=tinysrgb&w=200&h=200&dpr=2');"></div>
+                    <h3>Ethical choices</h3>
+                    <p>Avoid products made from endangered species or linked to deforestation.</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-image" style="background-image: url('https://images.pexels.com/photos/256844/pexels-photo-256844.jpeg?auto=compress&cs=tinysrgb&w=200&h=200&dpr=2');"></div>
+                    <h3>Keep learning</h3>
+                    <p>Attend sanctuary talks, read conservation news, and stay curious.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Wildlife Sanctuary</h3>
+                <p>Education & conservation since 1998. Open to visitors Wed–Sun.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Explore</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.php">About</a></li>
+                    <li><a href="contact.php">Visit</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 Wildlife Sanctuary Portal – all photographs accredited to Pexels</p>
+        </div>
+    </footer>
+
+    <script>
+        // Blog posts with professional images (no emoji)
+        const blogPosts = [
+            {
+                id: 1,
+                title: 'Rainforest understory',
+                excerpt: 'How our sanctuary protects ancient forest corridors for endangered species.',
+                date: 'March 10, 2026',
+                image: 'https://images.pexels.com/photos/975771/pexels-photo-975771.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=2'
+            },
+            {
+                id: 2,
+                title: 'Wetland restoration',
+                excerpt: 'Bringing back native birds and reptiles through habitat revival.',
+                date: 'March 5, 2026',
+                image: 'https://images.pexels.com/photos/457882/pexels-photo-457882.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=2'
+            },
+            {
+                id: 3,
+                title: 'Rewilding success',
+                excerpt: 'The return of gaur and leopards to protected valleys.',
+                date: 'February 27, 2026',
+                image: 'https://images.pexels.com/photos/951962/pexels-photo-951962.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=2'
+            }
+        ];
+
+        function loadBlogPosts() {
+            const grid = document.getElementById('blogGrid');
+            if (!grid) return;
+            grid.innerHTML = '';
+            blogPosts.forEach(post => {
+                const card = document.createElement('div');
+                card.className = 'blog-card';
+                card.innerHTML = `
+                    <div class="blog-image" style="background-image: url('${post.image}');"></div>
+                    <div class="blog-content">
+                        <h3>${post.title}</h3>
+                        <p>${post.excerpt}</p>
+                        <div class="blog-date">${post.date}</div>
+                        <button class="btn-small" onclick="readMore(${post.id})">Read article</button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        window.readMore = function(id) {
+            alert(`Sanctuary journal: full article "${blogPosts.find(p=>p.id===id)?.title}" would open. (demo)`);
+        };
+
+        // hamburger placeholder
+        document.getElementById('hamburger')?.addEventListener('click', ()=>{
+            alert('Navigation menu – responsive demo.');
+        });
+
+        // initialize
+        document.addEventListener('DOMContentLoaded', loadBlogPosts);
+    </script>
+</body>
+</html>
